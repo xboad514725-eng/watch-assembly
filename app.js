@@ -11,7 +11,7 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Load the clip as a blob so seeking is reliable on every host:
    a range-less server can report an empty seekable range, which freezes currentTime. */
-const SRC = 'assets/film.mp4';
+const SRC = 'film.mp4';
 fetch(SRC)
   .then((r) => (r.ok ? r.blob() : Promise.reject(new Error('fetch'))))
   .then((b) => { film.src = URL.createObjectURL(b); film.load(); })
