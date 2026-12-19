@@ -39,7 +39,7 @@ img{display:block;max-width:100%}
 .hero{position:absolute;left:34px;bottom:20vh;z-index:5;max-width:min(58vw,720px)}
 .kicker{margin:0 0 20px}
 .headline{margin:0;font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.045em;
-  font-size:clamp(46px,7.6vw,124px);text-wrap:balance}
+  font-size:clamp(44px,6.8vw,112px);text-wrap:balance}
 .headline em{font-style:normal;color:var(--brass)}
 
 .copy{position:absolute;right:34px;top:50%;transform:translateY(-50%);width:min(300px,30vw);z-index:5}
