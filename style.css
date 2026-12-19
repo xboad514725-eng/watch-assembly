@@ -18,7 +18,7 @@ img{display:block;max-width:100%}
 /* ---------- scroll stage ---------- */
 .scroll-track{height:460vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
-.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+.film{position:absolute;inset:0;width:100%;height:100%;display:block;
   filter:contrast(1.05) saturate(.96) brightness(1.02)}
 .vignette{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(125% 95% at 50% 44%,rgba(0,0,0,0) 28%,rgba(0,0,0,.5) 76%,rgba(0,0,0,.88) 100%),
@@ -121,3 +121,5 @@ img{display:block;max-width:100%}
   .grain{animation:none}
   .copy-text{transition:none}
 }
+
+.hint.is-loading{color:rgba(200,162,107,.72);opacity:1 !important}
