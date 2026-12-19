@@ -37,14 +37,18 @@ img{display:block;max-width:100%}
   color:var(--faint);letter-spacing:.4em;z-index:4;pointer-events:none}
 
 .hero{position:absolute;left:34px;bottom:20vh;z-index:5;max-width:min(58vw,720px)}
+.hero::before{content:"";position:absolute;inset:-48px -90px -40px -50px;z-index:-1;pointer-events:none;
+  background:radial-gradient(72% 78% at 22% 52%,rgba(0,0,0,.78),rgba(0,0,0,.28) 58%,rgba(0,0,0,0) 78%)}
 .kicker{margin:0 0 20px}
 .headline{margin:0;font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.045em;
   font-size:clamp(44px,6.8vw,112px);text-wrap:balance}
 .headline em{font-style:normal;color:var(--brass)}
 
 .copy{position:absolute;right:34px;top:50%;transform:translateY(-50%);width:min(300px,30vw);z-index:5}
+.copy::before{content:"";position:absolute;inset:-60px -60px -60px -90px;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 70% at 78% 50%,rgba(0,0,0,.8),rgba(0,0,0,.3) 62%,rgba(0,0,0,0) 80%)}
 .copy-label{margin:0 0 18px;color:rgba(239,234,226,.75)}
-.copy-text{margin:0;font-size:14px;line-height:1.65;color:rgba(239,234,226,.62);
+.copy-text{margin:0;font-size:14px;line-height:1.65;color:rgba(239,234,226,.78);text-shadow:0 1px 18px rgba(0,0,0,.75);
   position:absolute;top:44px;left:0;right:0;opacity:0;transform:translateY(6px);
   transition:opacity .5s ease,transform .5s ease;pointer-events:none}
 .copy-text.is-on{opacity:1;transform:none;position:relative;top:0}
