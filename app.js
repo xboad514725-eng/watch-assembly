@@ -17,7 +17,7 @@ fetch(SRC)
   .then((b) => { film.src = URL.createObjectURL(b); film.load(); })
   .catch(() => { film.src = SRC; film.load(); });
 
-let duration = 22;
+let duration = 21;
 film.addEventListener('loadedmetadata', () => {
   if (isFinite(film.duration) && film.duration > 0) duration = film.duration;
 });
@@ -33,8 +33,6 @@ function prime(){
 ['touchstart','click','wheel','keydown'].forEach(ev =>
   window.addEventListener(ev, prime, { once: true, passive: true })
 );
-
-let target = 0, current = -1, ticking = false;
 
 function progress(){
   const total = track.offsetHeight - window.innerHeight;
@@ -55,31 +53,31 @@ function paint(p){
   hint.style.opacity = p > 0.03 ? '0' : '1';
 }
 
-function loop(){
-  current += (target - current) * 0.14;
-  if (Math.abs(target - current) < 0.0004) current = target;
-  if (film.readyState >= 2) {
-    const t = current * duration;
-    if (Math.abs(film.currentTime - t) > 0.008) {
-      try { film.currentTime = t; } catch (e) {}
-    }
+let current = 0, painted = -1;
+
+function seek(t){
+  if (film.readyState < 2) return;
+  if (Math.abs(film.currentTime - t) > 0.012) {
+    try { film.currentTime = t; } catch (e) {}
   }
-  paint(current);
-  if (current !== target) requestAnimationFrame(loop); else ticking = false;
 }
 
-function onScroll(){
-  target = progress();
-  if (!ticking) { ticking = true; requestAnimationFrame(loop); }
+/* One always-on frame loop: the clip can finish loading after the first
+   scroll has already settled, so the seek cannot live only on scroll events. */
+function tick(){
+  const target = reduce ? 0.06 : progress();
+  current += (target - current) * 0.16;
+  if (Math.abs(target - current) < 0.0004) current = target;
+
+  seek(current * duration);
+
+  if (Math.abs(current - painted) > 0.0008) { paint(current); painted = current; }
+  requestAnimationFrame(tick);
 }
 
-if (reduce) {
-  const settle = () => { try { film.currentTime = duration * 0.06; } catch (e) {} };
-  film.addEventListener('loadedmetadata', settle, { once: true });
-  paint(0.06);
-} else {
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
-  paint(0);
-}
+/* keep the frame correct the moment the media becomes seekable */
+['loadeddata', 'canplay', 'seeked'].forEach((ev) =>
+  film.addEventListener(ev, () => seek(current * duration))
+);
+
+requestAnimationFrame(tick);
